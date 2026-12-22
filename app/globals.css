@@ -4,9 +4,25 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Identidade da Pianíssima: marfim e ébano (as teclas do piano) com o dourado do logo. */
+@theme {
+  --color-marfim: #f6f2eb;
+  --color-areia: #efe9df;
+  --color-linha: #ded3c5;
+  --color-ebano: #292827;
+  --color-ebano-claro: #3b3936;
+  --color-texto: #514b44;
+  --color-apoio: #6b6259;
+  --color-ouro: #b8863e; /* traços e ícones */
+  --color-ouro-titulo: #ae7d37; /* palavra em destaque nos títulos grandes (contraste) */
+  --color-ouro-texto: #8a6226; /* texto pequeno em fundo claro (contraste) */
+  --color-ouro-claro: #d7a95e; /* tudo que é dourado em fundo escuro */
+}
+
+/* Mesmas fontes do app da escola (arquivos em app/fonts, carregados em app/layout.tsx) */
 @theme inline {
-  --font-serif: Georgia, 'Times New Roman', serif;
-  --font-sans: Arial, Helvetica, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, 'Times New Roman', serif;
+  --font-sans: var(--font-inter), system-ui, Arial, sans-serif;
 }
 
 :root { color-scheme: light; }
@@ -15,11 +31,24 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  background: #f6f2eb;
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-marfim);
+  font-family: var(--font-sans);
 }
 
-.font-serif { font-family: Georgia, 'Times New Roman', serif; }
+/* Título de seção da página inicial */
+@utility titulo {
+  font-family: var(--font-serif);
+  font-size: clamp(2.6rem, 11.2vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+  @media (width >= 64rem) {
+    font-size: clamp(3.5rem, 5vw, 4.5rem);
+  }
+}
+
+:focus-visible { outline: 3px solid var(--color-ouro); outline-offset: 3px; }
 
 ::selection { background: #b8863e; color: white; }
 
@@ -27,4 +56,3 @@ body {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
-
