@@ -1,0 +1,146 @@
+/* Moldura dos instrumentos: escolha, dica, instrumento e convite, conforme a largura da tela. */
+
+.palco {
+  display: grid;
+  padding: 0.5rem;
+  grid-template: 'escolha' 'dica' 'instrumento' 'convite' / minmax(0, 1fr);
+}
+
+.escolha {
+  grid-area: escolha;
+  margin: 0.375rem 0.25rem 0;
+}
+
+.marca {
+  display: none;
+}
+
+/* Altura fixa para duas linhas: o instrumento não pula quando o texto muda */
+.dica {
+  grid-area: dica;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 5.25rem;
+  padding: 0.5rem 0.75rem;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.convite {
+  grid-area: convite;
+  display: flex;
+  justify-content: center;
+}
+
+.convite:not(:empty) {
+  padding: 0.75rem 0 0.375rem;
+}
+
+/* A mesma altura para os três: trocar de instrumento não mexe no resto da página */
+.instrumento {
+  grid-area: instrumento;
+  height: 17rem;
+  overflow: hidden;
+  border-top: 3px solid var(--color-ouro);
+  border-radius: 0 0 1rem 1rem;
+  background: #1b1a19;
+}
+
+@media (width >= 48rem) {
+  .palco {
+    grid-template: 'escolha dica' 'instrumento instrumento' 'convite convite' / auto minmax(0, 1fr);
+  }
+
+  .escolha {
+    align-self: center;
+    margin: 0 0 0 0.5rem;
+  }
+
+  .dica {
+    align-items: flex-end;
+    padding-right: 0.75rem;
+    text-align: right;
+  }
+
+  .instrumento {
+    height: 15rem;
+  }
+}
+
+@media (width >= 64rem) {
+  .palco {
+    position: relative;
+    padding: 0 0.75rem 0.75rem;
+    grid-template: 'escolha dica convite' 4.75rem 'instrumento instrumento instrumento' / auto minmax(0, 1fr) auto;
+  }
+
+  .marca {
+    display: block;
+    position: absolute;
+    top: 2.375rem;
+    left: 50%;
+    translate: -50% -50%;
+  }
+
+  .dica {
+    min-height: 0;
+    padding-block: 0;
+  }
+
+  .convite {
+    align-items: center;
+  }
+
+  .convite:not(:empty) {
+    padding: 0 0.25rem 0 0.75rem;
+  }
+
+  .instrumento {
+    height: clamp(11.5rem, 22svh, 15rem);
+  }
+}
+
+/* No fim entra o botão na barra: o texto estreita, e a marca só fica onde sobra lugar */
+@media (width >= 64rem) {
+  .palco[data-fim] .dica {
+    justify-self: end;
+    max-width: 16.5rem;
+  }
+}
+
+@media (64rem <= width < 80rem) {
+  .palco[data-fim] .marca {
+    display: none;
+  }
+}
+
+/* Mostra qual é o próximo toque da sequência */
+.ponto {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: var(--color-ouro);
+  pointer-events: none;
+}
+
+.ponto::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--color-ouro);
+  animation: pulsar 1.8s ease-out infinite;
+}
+
+@keyframes pulsar {
+  from { transform: scale(1); opacity: 0.6; }
+  70%, to { transform: scale(2.6); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ponto::after { animation: none; opacity: 0; }
+}

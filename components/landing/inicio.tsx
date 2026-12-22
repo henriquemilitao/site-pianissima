@@ -1,6 +1,6 @@
 import { getImageProps } from 'next/image'
 import { LinkWhatsApp } from './link-whatsapp'
-import { Teclado } from './teclado'
+import { Palco } from './palco/palco'
 
 // Foto da turma: recorte largo no computador e mais fechado no celular.
 function FotoDaTurma() {
@@ -16,7 +16,7 @@ function FotoDaTurma() {
         {...celular}
         loading="eager"
         fetchPriority="high"
-        className="aspect-[1400/1024] w-full object-cover sm:aspect-[2.45] lg:aspect-auto lg:h-[clamp(16rem,calc(100svh-35.75rem),34rem)] lg:object-[50%_38%]"
+        className="aspect-[1400/1024] w-full object-cover sm:aspect-[2.45] lg:aspect-auto lg:h-[clamp(13rem,calc(78svh-26.5rem),20rem)] lg:object-[50%_34%]"
       />
     </picture>
   )
@@ -31,7 +31,7 @@ export function Inicio() {
         </h1>
         <div className="mt-6 md:mb-3 md:mt-0">
           <p className="max-w-md text-lg leading-relaxed text-texto lg:text-[17px]">
-            Aulas individuais de piano, violão e bateria em Campo Grande, para crianças e adultos.
+            Aulas individuais de piano, violão, guitarra, baixo e bateria em Campo Grande, para crianças e adultos.
           </p>
           <LinkWhatsApp mensagem="Olá, gostaria de saber mais sobre as aulas da Pianíssima." className="mt-6 w-full sm:w-auto lg:mt-5">
             Agendar uma conversa
@@ -39,10 +39,10 @@ export function Inicio() {
         </div>
       </div>
 
-      {/* O bloco inteiro é um piano: a foto no lugar da partitura e as teclas embaixo */}
+      {/* A foto da turma em cima e, embaixo, os instrumentos para tocar */}
       <div className="mt-8 overflow-hidden rounded-[1.5rem] bg-ebano lg:mt-6 lg:rounded-[1.75rem]">
         <FotoDaTurma />
-        <Teclado />
+        <Palco />
       </div>
     </section>
   )

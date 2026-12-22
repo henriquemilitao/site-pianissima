@@ -1,0 +1,148 @@
+/* Bateria vista de cima. Cada peça tem --x e --y (centro, em %) e --d (diâmetro). */
+
+.bateria {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  container-type: size;
+  background: radial-gradient(70% 90% at 50% 45%, #45403a, #262422 70%, #1b1a19);
+  --u: 1cqw;
+}
+
+.peca {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  width: calc(var(--d) * var(--u));
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+
+.peca:focus-visible {
+  z-index: 4;
+  outline: 3px solid var(--color-marfim);
+  outline-offset: 2px;
+}
+
+/* Tambor: pele de marfim, aro de ébano e as afinações douradas em volta */
+.tambor {
+  z-index: 1;
+  background:
+    radial-gradient(closest-side, transparent 86%, rgb(120 88 44 / 0.16) 87% 88%, transparent 89%),
+    radial-gradient(circle at 44% 36%, #fffefb, #f6eee1 58%, #e2d5c0);
+  box-shadow:
+    inset 0 0 0 1.5px rgb(90 64 30 / 0.35),
+    0 0 0 5px #35312d,
+    0 0 0 6.5px #7a6a52,
+    0 12px 18px 4px rgb(0 0 0 / 0.5);
+}
+
+.tambor::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from -3deg, var(--color-ouro-claro) 0 6deg, transparent 0 45deg);
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+  mask: radial-gradient(closest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+}
+
+/* Prato: o brilho em leque e os sulcos do metal torneado */
+.prato {
+  z-index: 2;
+  background:
+    radial-gradient(circle, #6e4d1c 0 2.5%, #f8e7bb 3.5% 5%, #dcb56b 6% 12%, #a87a36 14.5%, transparent 16%),
+    repeating-radial-gradient(circle, rgb(92 58 14 / 0.2) 0 0.7px, transparent 0.7px 3.2px),
+    conic-gradient(
+      from 28deg,
+      #c4964a, #f3dca4 7%, #bd8d42 15%, #d9b266 27%, #efd596 36%, #b28139 50%,
+      #cfa457 60%, #f6e4b2 69%, #b98940 79%, #dcb66c 90%, #c4964a
+    );
+  box-shadow: inset 0 0 0 1px rgb(255 240 200 / 0.6), 0 12px 16px rgb(0 0 0 / 0.5);
+}
+
+.nome {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 17%;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-ebano);
+}
+
+.tambor .nome {
+  color: var(--color-apoio);
+}
+
+.logo {
+  position: absolute;
+  left: 50%;
+  top: 13%;
+  height: 37%;
+  translate: -50% 0;
+  color: var(--color-ebano);
+}
+
+.ponto {
+  left: 50%;
+  bottom: 35%;
+}
+
+.bumbo .ponto {
+  bottom: 31%;
+}
+
+.brilho {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, rgb(215 169 94 / 0.75), rgb(215 169 94 / 0.2) 75%);
+}
+
+.prato .brilho {
+  background: radial-gradient(circle, rgb(255 252 240 / 0.7), rgb(255 252 240 / 0.25) 75%);
+}
+
+/* Celular: diâmetro em % da largura */
+.chimbal { --x: 13.5; --y: 57; --d: 25; }
+.caixa { --x: 26; --y: 80; --d: 27; }
+.bumbo { --x: 55; --y: 66; --d: 36; }
+.tom1 { --x: 41.5; --y: 20; --d: 22; }
+.tom2 { --x: 65.5; --y: 21; --d: 24; }
+.surdo { --x: 85.5; --y: 76; --d: 27; }
+.ataque { --x: 16; --y: 19; --d: 30; }
+.conducao { --x: 87.5; --y: 27; --d: 31; }
+
+/* Tablet: diâmetro em % da altura, em duas fileiras */
+@media (width >= 40rem) {
+  .bateria { --u: 1cqh; }
+  .chimbal { --x: 10; --y: 74; --d: 52; }
+  .caixa { --x: 28; --y: 70; --d: 57; }
+  .bumbo { --x: 50; --y: 65; --d: 74; }
+  .tom1 { --x: 38.5; --y: 26; --d: 47; }
+  .tom2 { --x: 61; --y: 26; --d: 51; }
+  .surdo { --x: 73; --y: 68; --d: 62; }
+  .ataque { --x: 19; --y: 27; --d: 60; }
+  .conducao { --x: 88; --y: 35; --d: 66; }
+}
+
+/* Computador: a bateria inteira aberta em uma fileira */
+@media (width >= 64rem) {
+  .chimbal { --x: 7.5; --y: 58; --d: 68; }
+  .caixa { --x: 20.5; --y: 54; --d: 74; }
+  .ataque { --x: 33; --y: 36; --d: 78; }
+  .tom1 { --x: 43.5; --y: 42; --d: 58; }
+  .bumbo { --x: 55; --y: 55; --d: 92; }
+  .tom2 { --x: 67; --y: 42; --d: 62; }
+  .surdo { --x: 78.5; --y: 55; --d: 78; }
+  .conducao { --x: 91.5; --y: 44; --d: 82; }
+}
