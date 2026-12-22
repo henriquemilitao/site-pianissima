@@ -26,7 +26,7 @@ export function Duvidas() {
     },
     {
       pergunta: 'Dá para fazer aula online?',
-      resposta: `Dá, com o mesmo valor e o mesmo acompanhamento. Quem estuda a distância também participa do recital: em 2026 foram ${totalEad} apresentações em vídeo.`,
+      resposta: `Dá, com o mesmo acompanhamento. O valor é outro: pergunte no WhatsApp. Quem estuda a distância também participa do recital: em 2026 foram ${totalEad} apresentações em vídeo.`,
     },
     {
       pergunta: 'E se eu precisar faltar?',
@@ -34,7 +34,7 @@ export function Duvidas() {
     },
     {
       pergunta: 'Quanto custa?',
-      resposta: 'É uma mensalidade, com uma aula por semana. Chame no WhatsApp que passamos o valor e os horários livres.',
+      resposta: 'É uma mensalidade, com uma aula por semana. A aula online tem um valor diferente da aula na escola. Chame no WhatsApp que passamos os valores e os horários livres.',
     },
   ]
 
@@ -44,7 +44,7 @@ export function Duvidas() {
         <div>
           <h2 className="titulo">Dúvidas de quem está chegando</h2>
           <p className="mt-5 text-lg text-texto">
-            Não achou a sua?{' '}
+            Não achou a sua dúvida aqui?{' '}
             <a
               href={linkWhatsApp('Olá, tenho uma dúvida sobre as aulas da Pianíssima.')}
               target="_blank"

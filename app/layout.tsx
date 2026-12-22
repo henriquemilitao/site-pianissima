@@ -22,7 +22,7 @@ const inter = localFont({
 
 const titulo = 'Pianíssima | Escola de Música em Campo Grande - MS'
 const descricao =
-  'Aulas individuais de piano, teclado, violão, guitarra e bateria em Campo Grande - MS, na escola ou online. Para crianças e adultos, do zero ou de volta ao instrumento.'
+  'Aulas individuais de piano, teclado, violão, guitarra, baixo e bateria em Campo Grande - MS, na escola ou online. Para crianças e adultos, do zero ou de volta ao instrumento.'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://pianissima.com.br'),

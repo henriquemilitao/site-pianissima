@@ -1,7 +1,10 @@
 'use client'
 
 // Um painel por instrumento: a foto abre o vídeo da escola numa janela, com o botão
-// do WhatsApp já falando daquele instrumento. O YouTube só carrega depois do toque.
+// do WhatsApp já falando daquele instrumento. O vídeo só carrega depois do toque.
+//
+// Para tirar um vídeo do YouTube: ponha o .mp4 em public/videos e o caminho em `arquivo`
+// (ex.: '/videos/piano.mp4'). Também aceita um link de fora, como os do S3.
 
 import { useRef, useState } from 'react'
 import Image from 'next/image'
@@ -9,37 +12,56 @@ import { Play, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { LinkWhatsApp } from './link-whatsapp'
 
-const instrumentos = [
+type Instrumento = {
+  nome: string
+  titulo?: React.ReactNode // o nome no painel, quando precisa quebrar a linha num lugar certo
+  aulas: string // completa "gostaria de saber mais sobre as aulas de..."
+  botao: string
+  texto: string
+  foto: string
+  alt: string
+  foco: string
+  youtube: string
+  arquivo?: string
+}
+
+const instrumentos: Instrumento[] = [
   {
     nome: 'Piano e teclado',
-    aula: 'piano',
+    aulas: 'piano e teclado',
+    botao: 'Quero aula de piano',
     texto: 'Técnica, repertório e expressão.',
     foto: '/fotos/piano.jpg',
     alt: 'Aluna ao piano no quintal da escola',
     foco: 'object-[50%_20%]',
-    video: '354XJYQl120',
+    youtube: '354XJYQl120',
   },
   {
-    nome: 'Violão e guitarra',
-    aula: 'violão',
+    nome: 'Violão, guitarra e baixo',
+    titulo: (
+      <>
+        Violão, guitarra <br />e baixo
+      </>
+    ),
+    aulas: 'violão, guitarra e baixo',
+    botao: 'Quero uma dessas aulas',
     texto: 'Acompanhamento e repertório.',
     foto: '/fotos/violao.jpg',
     alt: 'Dois músicos tocando violão no quintal da escola',
     foco: 'object-[50%_24%]',
-    video: 'IFZbssUG1hQ',
+    youtube: 'IFZbssUG1hQ',
   },
   {
     nome: 'Bateria',
-    aula: 'bateria',
+    aulas: 'bateria',
+    botao: 'Quero aula de bateria',
     texto: 'Ritmo, coordenação e energia.',
     foto: '/fotos/bateria.jpg',
     alt: 'Aluno na bateria, cercado pelos colegas',
     foco: 'object-[50%_30%]',
-    video: 'CEcHWjwa_7I',
+    youtube: 'CEcHWjwa_7I',
   },
 ]
-
-type Instrumento = (typeof instrumentos)[number]
 
 export function Instrumentos() {
   const janela = useRef<HTMLDialogElement>(null)
@@ -55,7 +77,7 @@ export function Instrumentos() {
       <div className="px-1 lg:flex lg:items-end lg:justify-between lg:gap-12 lg:px-0">
         <h2 className="titulo">Escolha o seu som.</h2>
         <p className="mt-4 max-w-sm text-lg leading-relaxed text-texto lg:mb-1.5 lg:mt-0">
-          Toque em um instrumento para ver um vídeo da escola.
+          Toque em uma foto para ver um vídeo da escola.
         </p>
       </div>
 
@@ -83,7 +105,10 @@ export function Instrumentos() {
                 <span className="sr-only">Ver vídeo:</span>
               </span>
               <span className="relative block">
-                <span className="block font-serif text-[1.7rem] font-medium leading-tight lg:whitespace-nowrap lg:text-[2.1rem]">{instrumento.nome}</span>
+                {/* Do tablet para cima todos reservam duas linhas: os botões de play ficam alinhados */}
+                <span className="block font-serif text-[1.7rem] font-medium leading-tight md:flex md:min-h-[2lh] md:items-end md:text-[1.45rem] lg:whitespace-nowrap lg:text-[1.9rem] xl:text-[2.1rem]">
+                  <span>{instrumento.titulo ?? instrumento.nome}</span>
+                </span>
                 <span className="mt-1 block text-[15px] leading-snug text-marfim/85 lg:whitespace-nowrap">{instrumento.texto}</span>
               </span>
             </button>
@@ -107,15 +132,26 @@ export function Instrumentos() {
                 <X className="size-6" aria-hidden />
               </button>
             </div>
-            <iframe
-              className="aspect-[9/16] w-full rounded-2xl border-0 bg-black"
-              src={`https://www.youtube-nocookie.com/embed/${aberto.video}?autoplay=1&rel=0&playsinline=1`}
-              title={`Vídeo de ${aberto.nome}`}
-              allow="autoplay; encrypted-media; picture-in-picture"
-              allowFullScreen
-            />
-            <LinkWhatsApp tom="dourado" mensagem={`Olá, gostaria de saber mais sobre as aulas de ${aberto.aula}.`}>
-              Quero aula de {aberto.aula}
+            {aberto.arquivo ? (
+              <video
+                className="aspect-[9/16] w-full rounded-2xl bg-black"
+                src={aberto.arquivo}
+                aria-label={`Vídeo de ${aberto.nome}`}
+                controls
+                autoPlay
+                playsInline
+              />
+            ) : (
+              <iframe
+                className="aspect-[9/16] w-full rounded-2xl border-0 bg-black"
+                src={`https://www.youtube-nocookie.com/embed/${aberto.youtube}?autoplay=1&rel=0&playsinline=1`}
+                title={`Vídeo de ${aberto.nome}`}
+                allow="autoplay; encrypted-media; picture-in-picture"
+                allowFullScreen
+              />
+            )}
+            <LinkWhatsApp tom="dourado" mensagem={`Olá, gostaria de saber mais sobre as aulas de ${aberto.aulas}.`}>
+              {aberto.botao}
             </LinkWhatsApp>
           </div>
         )}

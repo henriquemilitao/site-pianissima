@@ -2,8 +2,8 @@ import { anoLetivo, aulasJaComecaram } from '@/lib/escola'
 import { LinkWhatsApp } from './link-whatsapp'
 
 const como = [
-  { nome: 'Na escola ou online', texto: 'O valor é o mesmo. Você escolhe o que cabe na sua rotina.' },
-  { nome: 'Segunda a sábado', texto: 'Com dia e horário fixos, combinados com você.' },
+  { nome: 'Na escola ou online', texto: 'Você escolhe o que cabe melhor na sua rotina.' },
+  { nome: 'Segunda a sexta', texto: 'Com dia e horário fixos, combinados com você.' },
   { nome: 'Em qualquer idade', texto: 'Para quem nunca tocou e para quem quer voltar a tocar.' },
 ]
 

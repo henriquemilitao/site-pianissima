@@ -19,7 +19,7 @@ export function Endereco() {
             <br />
             {escola.cidade}, {escola.cep}
           </address>
-          <p className="mt-3 text-lg text-texto">De segunda a sábado, com horário marcado.</p>
+          <p className="mt-3 text-lg text-texto">De segunda a sexta, com horário marcado.</p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <LinkWhatsApp mensagem="Olá, gostaria de marcar uma visita para conhecer a escola.">Marcar uma visita</LinkWhatsApp>
             <a
