@@ -1,11 +1,10 @@
 'use client'
 
 // Os instrumentos do início da página: a pessoa escolhe um e toca de verdade.
-// O ponto dourado guia uma sequência curta; quem chega ao fim recebe o convite para a aula.
+// O ponto dourado guia uma música curta; quem chega ao fim recebe o convite para a aula.
 
 import { useEffect, useRef, useState } from 'react'
 import { Drum, Guitar, Piano, Volume2 } from 'lucide-react'
-import { Nome } from '@/components/logo'
 import { cn } from '@/lib/utils'
 import { LinkWhatsApp } from '../link-whatsapp'
 import { Bateria } from './bateria'
@@ -14,9 +13,13 @@ import { Teclado } from './teclado'
 import { Violao } from './violao'
 import estilos from './palco.module.css'
 
-// Uma tecla do piano (nota MIDI), um acorde do violão ou uma peça da bateria
+// Uma tecla do piano (nota MIDI), um lugar no violão ("corda-casa") ou uma peça da bateria
 type Nota = number | string
-export type PropsInstrumento = { proxima?: Nota; tocou: (nota: Nota) => void }
+export type PropsInstrumento = {
+  proxima?: Nota
+  noMeio: boolean // já começou a música e ainda não terminou
+  tocou: (nota: Nota) => void
+}
 
 const instrumentos = [
   {
@@ -24,7 +27,7 @@ const instrumentos = [
     icone: Piano,
     Instrumento: Teclado,
     // Dó dó sol sol lá lá sol: o começo de "Brilha, brilha, estrelinha", de domínio público
-    sequencia: [60, 60, 67, 67, 69, 69, 67],
+    musica: [60, 60, 67, 67, 69, 69, 67],
     passo: 'nota',
     comeco: 'Toque a tecla com o ponto dourado.',
     fim: 'Você tocou o começo de “Brilha, brilha, estrelinha”.',
@@ -35,57 +38,59 @@ const instrumentos = [
     nome: 'Violão',
     icone: Guitar,
     Instrumento: Violao,
-    sequencia: ['Sol', 'Ré', 'Mi menor', 'Dó'],
-    passo: 'acorde',
-    comeco: 'Toque o acorde com o ponto dourado ou deslize pelas cordas.',
-    fim: 'Com esses quatro acordes já dá para tocar muita música.',
+    // Mi ré# mi ré# mi si ré dó lá: o começo de "Für Elise", de Beethoven, de domínio público
+    musica: ['5-0', '4-4', '5-0', '4-4', '5-0', '4-0', '4-3', '4-1', '3-2'],
+    passo: 'nota',
+    comeco: 'Toque a corda no ponto dourado.',
+    fim: 'Você tocou o começo de “Für Elise”, de Beethoven.',
     convite: 'Quero aprender violão',
-    mensagem: 'Olá! Toquei os primeiros acordes de violão no site e quero aprender de verdade.',
+    mensagem: 'Olá! Toquei o começo de Für Elise no violão do site e quero aprender de verdade.',
   },
   {
     nome: 'Bateria',
     icone: Drum,
     Instrumento: Bateria,
-    sequencia: ['bumbo', 'bumbo', 'caixa', 'bumbo', 'bumbo', 'caixa'],
+    // Uma levada própria: "tum, tum, pá" duas vezes, uma virada descendo os tambores e o prato
+    musica: ['bumbo', 'bumbo', 'caixa', 'bumbo', 'bumbo', 'caixa', 'tom1', 'tom2', 'surdo', 'ataque'],
     passo: 'batida',
     comeco: 'Toque a peça com o ponto dourado.',
-    fim: 'Tum, tum, pá: você já segurou o ritmo.',
+    fim: 'Uma levada e uma virada: você já tocou bateria.',
     convite: 'Quero aprender bateria',
-    mensagem: 'Olá! Segurei o ritmo da bateria no site e quero aprender de verdade.',
+    mensagem: 'Olá! Fiz uma levada e uma virada na bateria do site e quero aprender de verdade.',
   },
-] satisfies { sequencia: Nota[]; [outro: string]: unknown }[]
+] satisfies { musica: Nota[]; [outro: string]: unknown }[]
 
 export function Palco() {
   const [escolhido, setEscolhido] = useState(instrumentos[0])
-  const [feitos, setFeitos] = useState(0)
-  const convite = useRef<HTMLDivElement>(null)
+  const [feitas, setFeitas] = useState(0)
+  const dica = useRef<HTMLDivElement>(null)
 
   const { Instrumento } = escolhido
-  const sequencia: Nota[] = escolhido.sequencia
-  const faltam = sequencia.length - feitos
+  const musica: Nota[] = escolhido.musica
+  const faltam = musica.length - feitas
   const terminou = faltam === 0
 
-  // No celular o convite aparece embaixo do instrumento: rola só o necessário para ele ser visto
+  // O convite entra embaixo do instrumento: rola só o necessário para ele ser visto
   useEffect(() => {
-    if (terminou) convite.current?.scrollIntoView({ block: 'nearest' })
+    if (terminou) dica.current?.scrollIntoView({ block: 'nearest' })
   }, [terminou])
 
   function escolher(instrumento: (typeof instrumentos)[number]) {
     setEscolhido(instrumento)
-    setFeitos(0)
+    setFeitas(0)
     ligarSom() // este toque já libera o som, e o instrumento responde na hora
   }
 
   return (
-    <div className={cn(estilos.palco, 'text-marfim')} data-fim={terminou || undefined}>
-      <fieldset className={cn(estilos.escolha, 'flex min-w-0 gap-1 rounded-full bg-white/[0.09] p-1')}>
+    <div className="p-2 text-marfim lg:px-3">
+      <fieldset className="mx-auto mb-2.5 mt-1.5 flex min-w-0 max-w-[26rem] gap-1 rounded-full bg-white/[0.09] p-1 lg:mb-2 lg:mt-0">
         <legend className="sr-only">Escolha o instrumento para tocar</legend>
         {instrumentos.map((instrumento) => {
           const { nome, icone: Icone } = instrumento
           return (
             <label
               key={nome}
-              className="relative flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-2 rounded-full px-3 text-[15px] font-semibold text-marfim/85 outline-offset-2 transition-colors hover:text-marfim has-checked:bg-marfim has-checked:text-ebano has-focus-visible:outline-3 has-focus-visible:outline-ouro-claro md:px-5"
+              className="relative flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-2 rounded-full px-3 text-[15px] font-semibold text-marfim/85 outline-offset-2 transition-colors hover:text-marfim has-checked:bg-marfim has-checked:text-ebano has-focus-visible:outline-3 has-focus-visible:outline-ouro-claro"
             >
               <input
                 type="radio"
@@ -101,14 +106,23 @@ export function Palco() {
         })}
       </fieldset>
 
-      {/* O nome da escola fica onde os pianos levam a marca */}
-      <Nome className={cn(estilos.marca, 'h-[17px] w-auto text-ouro-claro [--dourado-logo:currentColor]')} />
+      {/* A mesma altura para os três: trocar de instrumento não mexe no resto da página */}
+      <div className={cn(estilos.instrumento, 'h-72 sm:h-60 lg:h-[clamp(11.5rem,22svh,15rem)]')}>
+        <Instrumento
+          proxima={musica[feitas]}
+          noMeio={feitas > 0 && !terminou}
+          tocou={(nota) => setFeitas((n) => (nota === musica[n] ? n + 1 : n))}
+        />
+      </div>
 
-      <div className={cn(estilos.dica, 'text-[15px] leading-snug')}>
-        <p aria-live="polite">
+      <div
+        ref={dica}
+        className="flex min-h-[4.75rem] scroll-mb-4 flex-wrap content-center items-center justify-center gap-x-7 gap-y-1.5 px-3 py-2 text-center text-base sm:min-h-14 lg:py-1"
+      >
+        <p aria-live="polite" className="text-balance">
           {terminou ? (
             escolhido.fim
-          ) : feitos === 0 ? (
+          ) : feitas === 0 ? (
             escolhido.comeco
           ) : (
             <>
@@ -119,24 +133,16 @@ export function Palco() {
             </>
           )}
         </p>
-        {!terminou && (
-          <p className="mt-1.5 inline-flex items-center gap-2 text-sm text-marfim/80">
+        {terminou ? (
+          <LinkWhatsApp tom="dourado" mensagem={escolhido.mensagem} className="my-1 min-h-11 px-5 py-2 text-[15px] lg:my-0">
+            {escolhido.convite}
+          </LinkWhatsApp>
+        ) : (
+          <p className="inline-flex items-center gap-2 text-[15px] text-marfim/80">
             <Volume2 className="size-[1.1rem] shrink-0 text-ouro-claro" aria-hidden />
             Aumente o som para escutar.
           </p>
         )}
-      </div>
-
-      <div ref={convite} className={cn(estilos.convite, 'scroll-mb-4')}>
-        {terminou && (
-          <LinkWhatsApp tom="dourado" mensagem={escolhido.mensagem} className="min-h-11 px-5 py-2 text-[15px]">
-            {escolhido.convite}
-          </LinkWhatsApp>
-        )}
-      </div>
-
-      <div className={estilos.instrumento}>
-        <Instrumento proxima={sequencia[feitos]} tocou={(nota) => setFeitos((n) => (nota === sequencia[n] ? n + 1 : n))} />
       </div>
     </div>
   )

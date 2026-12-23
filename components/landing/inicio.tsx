@@ -16,7 +16,7 @@ function FotoDaTurma() {
         {...celular}
         loading="eager"
         fetchPriority="high"
-        className="aspect-[1400/1024] w-full object-cover sm:aspect-[2.45] lg:aspect-auto lg:h-[clamp(13rem,calc(78svh-26.5rem),20rem)] lg:object-[50%_34%]"
+        className="aspect-[1400/1024] w-full object-cover sm:aspect-[2.45] lg:aspect-auto lg:h-[clamp(12.5rem,calc(78svh-29.25rem),20rem)] lg:object-[50%_34%]"
       />
     </picture>
   )

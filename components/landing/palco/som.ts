@@ -46,11 +46,13 @@ export function ligarSom() {
 
 export const somLigado = () => ctx?.state === 'running'
 
+// ---------- Sons calculados (piano e violão) ----------
+
 // Cada som é calculado uma vez só e fica guardado
 export type Som = [nome: string, criar: () => Float32Array]
 const prontos = new Map<string, AudioBuffer>()
 
-function preparar([nome, criar]: Som) {
+export function preparar([nome, criar]: Som) {
   let som = prontos.get(nome)
   if (!som) {
     const onda = criar()
@@ -74,17 +76,47 @@ export function adiantar(sons: Som[]) {
   return () => window.clearTimeout(espera)
 }
 
+// ---------- Sons gravados (bateria) ----------
+
+const gravados = new Map<string, Promise<AudioBuffer>>()
+
+// Baixa e guarda. O mp3 ganha um silêncio no começo, que varia de navegador para navegador:
+// ele é cortado aqui para a batida sair na hora do toque.
+export function carregar(endereco: string) {
+  let som = gravados.get(endereco)
+  if (!som) {
+    const { ctx } = ligarSom()
+    som = fetch(endereco)
+      .then((resposta) => resposta.arrayBuffer())
+      .then((dados) => ctx.decodeAudioData(dados))
+      .then((inteiro) => {
+        const onda = inteiro.getChannelData(0)
+        const inicio = Math.max(0, onda.findIndex((v) => Math.abs(v) > 0.02) - 20)
+        const cortado = new AudioBuffer({ length: onda.length - inicio, sampleRate: inteiro.sampleRate })
+        cortado.getChannelData(0).set(onda.subarray(inicio))
+        return cortado
+      })
+    som.catch(() => gravados.delete(endereco)) // sem internet: tenta de novo no próximo toque
+    gravados.set(endereco, som)
+  }
+  return som
+}
+
+// ---------- Tocar ----------
+
+type Opcoes = { espera?: number; saida?: AudioNode; lado?: number; velocidade?: number }
+
 // Toca um som. Devolve a função que o cala, para as cordas do violão.
-export function disparar(som: Som, volume: number, { espera = 0, saida }: { espera?: number; saida?: AudioNode } = {}) {
+export function soltar(som: AudioBuffer, volume: number, { espera = 0, saida, lado = 0, velocidade = 1 }: Opcoes = {}) {
   const { ctx, mesa } = ligarSom()
-  const fonte = new AudioBufferSourceNode(ctx, { buffer: preparar(som) })
+  const fonte = new AudioBufferSourceNode(ctx, { buffer: som, playbackRate: velocidade })
   const ganho = new GainNode(ctx, { gain: volume })
-  fonte.connect(ganho).connect(saida ?? mesa)
+  fonte.connect(ganho).connect(new StereoPannerNode(ctx, { pan: lado })).connect(saida ?? mesa)
   fonte.start(ctx.currentTime + espera)
-  return (daqui = 0) => {
+  return (daqui = 0, suave = 0.012) => {
     const quando = ctx.currentTime + daqui
-    ganho.gain.setTargetAtTime(0, quando, 0.012)
-    fonte.stop(quando + 0.1)
+    ganho.gain.setTargetAtTime(0, quando, suave)
+    fonte.stop(quando + suave * 8)
   }
 }
 

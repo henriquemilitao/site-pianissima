@@ -49,4 +49,5 @@
 .ponto {
   bottom: 2.6rem;
   left: 50%;
+  translate: -50% 0;
 }

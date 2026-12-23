@@ -92,7 +92,9 @@
 
 .ponto {
   left: 50%;
-  bottom: 35%;
+  bottom: 37%;
+  translate: -50% 0;
+  box-shadow: 0 0 0 3px #fffdf8; /* aparece no dourado dos pratos e some no marfim dos tambores */
 }
 
 .bumbo .ponto {

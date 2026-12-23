@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
+import { Nome } from '@/components/logo'
 import { cn } from '@/lib/utils'
 import { tecla as ondaDaTecla } from './ondas'
 import type { PropsInstrumento } from './palco'
-import { adiantar, aoTocar, disparar, type Som } from './som'
+import { adiantar, aoTocar, preparar, soltar, type Som } from './som'
 import base from './palco.module.css'
 import estilos from './teclado.module.css'
 
@@ -33,7 +34,7 @@ export function Teclado({ proxima, tocou }: PropsInstrumento) {
   const naTela = () => [...(teclas.current?.querySelectorAll('button') ?? [])].filter((b) => b.offsetParent)
 
   function tocar(midi: number) {
-    disparar(som(midi), 0.34)
+    soltar(preparar(som(midi)), 0.34)
     // Só quem começa a tocar gasta processamento com as outras teclas
     parar.current ??= adiantar(naTela().map((b) => som(Number(b.value))))
     setAbaixadas((atuais) => [...atuais, midi])
@@ -79,19 +80,25 @@ export function Teclado({ proxima, tocou }: PropsInstrumento) {
   }
 
   return (
-    <div
-      ref={teclas}
-      role="group"
-      aria-label="Piano para tocar. Use as setas para andar pelas teclas."
-      onKeyDown={andar}
-      className="flex size-full"
-    >
-      {brancas.map((midi) => (
-        <div key={midi} className={cn('relative flex-1', visivel(midi))}>
-          {tecla(midi)}
-          {midi < ULTIMA && ehPreta(midi + 1) && tecla(midi + 1)}
-        </div>
-      ))}
+    <div className="flex size-full flex-col">
+      {/* O nome da escola fica onde os pianos levam a marca */}
+      <div className="flex h-7 shrink-0 items-start justify-center border-b-3 border-ouro bg-ebano pt-0.5">
+        <Nome className="h-3.5 w-auto text-ouro-claro [--dourado-logo:currentColor]" />
+      </div>
+      <div
+        ref={teclas}
+        role="group"
+        aria-label="Piano para tocar. Use as setas para andar pelas teclas."
+        onKeyDown={andar}
+        className="flex min-h-0 flex-1"
+      >
+        {brancas.map((midi) => (
+          <div key={midi} className={cn('relative flex-1', visivel(midi))}>
+            {tecla(midi)}
+            {midi < ULTIMA && ehPreta(midi + 1) && tecla(midi + 1)}
+          </div>
+        ))}
+      </div>
     </div>
   )
 }
