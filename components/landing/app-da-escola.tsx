@@ -1,12 +1,16 @@
 import Image from 'next/image'
 import { CalendarClock, NotebookPen, Receipt } from 'lucide-react'
 import { escola } from '@/lib/escola'
+import { botao } from './botao'
 
 const itens = [
   { icone: CalendarClock, nome: 'Próxima aula', texto: 'Dia, horário e professor, sempre à mão.' },
   { icone: NotebookPen, nome: 'Anotações do professor', texto: 'O que foi visto na aula e o que praticar em casa.' },
   { icone: Receipt, nome: 'Mensalidade por Pix', texto: 'Pague pelo app, com aviso antes do vencimento.' },
 ]
+
+const link =
+  'rounded-sm font-semibold text-ebano underline decoration-ouro decoration-2 underline-offset-4 hover:text-ouro-texto'
 
 // Celular com um print de verdade da tela inicial do aluno (dados fictícios).
 function Celular() {
@@ -47,12 +51,19 @@ export function AppDaEscola() {
               </li>
             ))}
           </ul>
-          <p className="mt-9 text-texto">
-            Disponível para Android, na{' '}
-            <a href={escola.app} target="_blank" rel="noreferrer" className="rounded-sm font-semibold text-ebano underline decoration-ouro decoration-2 underline-offset-4 hover:text-ouro-texto">
+          <a href={escola.app} className={botao('ebano', 'mt-10 w-full sm:w-auto')}>
+            Entrar no app
+          </a>
+          <p className="mt-5 max-w-md leading-relaxed text-texto">
+            No Android, baixe na{' '}
+            <a href={escola.googlePlay} target="_blank" rel="noreferrer" className={link}>
               Google Play
             </a>
-            .
+            . No iPhone,{' '}
+            <a href={`${escola.app}/instalar`} className={link}>
+              ponha o ícone na tela
+            </a>
+            . No computador, é só entrar.
           </p>
         </div>
         <Celular />
