@@ -8,7 +8,9 @@ export const escola = {
   bairro: 'Vila São Jorge da Lagoa',
   cidade: 'Campo Grande - MS',
   cep: '79095-071',
-  app: 'https://play.google.com/store/apps/details?id=com.henrique_militao.pianissima',
+  // O app dos alunos e professores: pelo navegador e, no Android, pela Google Play
+  app: 'https://pianissima.expo.app',
+  googlePlay: 'https://play.google.com/store/apps/details?id=com.henrique_militao.pianissima',
   mapa:
     'https://www.google.com/maps/dir/?api=1&destination=' +
     encodeURIComponent('Pianíssima Aqui Tem Música, R. Rio Brilhante, 331, Campo Grande - MS'),

@@ -44,6 +44,9 @@ export function Rodape() {
                 {nome}
               </a>
             ))}
+            <a href={escola.app} className="rounded-sm hover:text-marfim hover:underline">
+              Entrar no app
+            </a>
           </nav>
         </div>
       </div>
