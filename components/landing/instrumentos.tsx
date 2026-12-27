@@ -3,8 +3,8 @@
 // Um painel por instrumento: a foto abre o vídeo da escola numa janela, com o botão
 // do WhatsApp já falando daquele instrumento. O vídeo só carrega depois do toque.
 //
-// Para tirar um vídeo do YouTube: ponha o .mp4 em public/videos e o caminho em `arquivo`
-// (ex.: '/videos/piano.mp4'). Também aceita um link de fora, como os do S3.
+// Para trocar um vídeo: ponha em public/videos o .mp4 (H.264, uns 5 MB) e um .jpg com o mesmo
+// nome, que é a imagem mostrada enquanto ele carrega, e acerte a `proporcao`.
 
 import { useRef, useState } from 'react'
 import Image from 'next/image'
@@ -20,9 +20,9 @@ type Instrumento = {
   texto: string
   foto: string
   alt: string
-  foco: string
-  youtube: string
-  arquivo?: string
+  foco: string // parte da foto que não pode ser cortada: no computador o painel é em pé
+  video: string // em public/videos, sem a extensão
+  proporcao: string // largura/altura do vídeo
 }
 
 const instrumentos: Instrumento[] = [
@@ -32,9 +32,10 @@ const instrumentos: Instrumento[] = [
     botao: 'Quero aula de piano',
     texto: 'Técnica, repertório e expressão.',
     foto: '/fotos/piano.jpg',
-    alt: 'Aluna ao piano no quintal da escola',
-    foco: 'object-[50%_20%]',
-    youtube: '354XJYQl120',
+    alt: 'Aluno ao piano, com violão e bateria ao fundo',
+    foco: 'object-[40%_60%]',
+    video: 'piano',
+    proporcao: '9/16',
   },
   {
     nome: 'Violão, guitarra e baixo',
@@ -47,9 +48,10 @@ const instrumentos: Instrumento[] = [
     botao: 'Quero uma dessas aulas',
     texto: 'Acompanhamento e repertório.',
     foto: '/fotos/violao.jpg',
-    alt: 'Dois músicos tocando violão no quintal da escola',
-    foco: 'object-[50%_24%]',
-    youtube: 'IFZbssUG1hQ',
+    alt: 'Aluna sorrindo, cantando e tocando violão',
+    foco: 'object-[47%_33%]',
+    video: 'violao',
+    proporcao: '9/16',
   },
   {
     nome: 'Bateria',
@@ -57,11 +59,16 @@ const instrumentos: Instrumento[] = [
     botao: 'Quero aula de bateria',
     texto: 'Ritmo, coordenação e energia.',
     foto: '/fotos/bateria.jpg',
-    alt: 'Aluno na bateria, cercado pelos colegas',
-    foco: 'object-[50%_30%]',
-    youtube: 'CEcHWjwa_7I',
+    alt: 'Aluno na bateria, olhando para a câmera',
+    foco: 'object-[50%_68%]',
+    video: 'bateria',
+    proporcao: '4/5',
   },
 ]
+
+// No iPhone, vídeo com som só começa sozinho se o play sair do próprio toque. Se ainda assim
+// for barrado, ficam a imagem e o botão de play do aparelho.
+const tocar = (video: HTMLVideoElement | null) => void video?.play().catch(() => {})
 
 export function Instrumentos() {
   const janela = useRef<HTMLDialogElement>(null)
@@ -96,8 +103,8 @@ export function Instrumentos() {
                 src={instrumento.foto}
                 alt={instrumento.alt}
                 fill
-                sizes="(min-width: 1376px) 560px, (min-width: 768px) 45vw, 100vw"
-                className={cn('object-cover', instrumento.foco, 'md:object-center')}
+                sizes="(min-width: 768px) 870px, 100vw"
+                className={cn('object-cover', instrumento.foco)}
               />
               <span className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent to-75% md:from-black/85 md:via-black/10 md:to-100%" />
               <span className="relative flex size-12 shrink-0 items-center justify-center rounded-full bg-ouro-claro text-ebano transition-transform group-hover:scale-105 max-md:order-last md:mt-auto lg:size-14">
@@ -125,31 +132,25 @@ export function Instrumentos() {
         className="m-auto max-h-none max-w-none overflow-visible bg-transparent p-0 backdrop:bg-black/80"
       >
         {aberto && (
-          <div className="flex w-[min(88vw,calc((100svh-10rem)*9/16),25rem)] flex-col gap-3">
+          <div
+            style={{ '--proporcao': aberto.proporcao } as React.CSSProperties}
+            className="flex w-[min(88vw,calc((100svh-10rem)*var(--proporcao)),25rem)] flex-col gap-3"
+          >
             <div className="flex items-center justify-between text-marfim">
               <p className="font-serif text-2xl">{aberto.nome}</p>
               <button type="button" onClick={() => janela.current?.close()} className="-mr-2 flex size-11 items-center justify-center rounded-full hover:bg-white/10" aria-label="Fechar vídeo">
                 <X className="size-6" aria-hidden />
               </button>
             </div>
-            {aberto.arquivo ? (
-              <video
-                className="aspect-[9/16] w-full rounded-2xl bg-black"
-                src={aberto.arquivo}
-                aria-label={`Vídeo de ${aberto.nome}`}
-                controls
-                autoPlay
-                playsInline
-              />
-            ) : (
-              <iframe
-                className="aspect-[9/16] w-full rounded-2xl border-0 bg-black"
-                src={`https://www.youtube-nocookie.com/embed/${aberto.youtube}?autoplay=1&rel=0&playsinline=1`}
-                title={`Vídeo de ${aberto.nome}`}
-                allow="autoplay; encrypted-media; picture-in-picture"
-                allowFullScreen
-              />
-            )}
+            <video
+              ref={tocar}
+              className="aspect-(--proporcao) w-full rounded-2xl bg-black"
+              src={`/videos/${aberto.video}.mp4`}
+              poster={`/videos/${aberto.video}.jpg`}
+              aria-label={`Vídeo de ${aberto.nome}`}
+              controls
+              playsInline
+            />
             <LinkWhatsApp tom="dourado" mensagem={`Olá, gostaria de saber mais sobre as aulas de ${aberto.aulas}.`}>
               {aberto.botao}
             </LinkWhatsApp>

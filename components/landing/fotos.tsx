@@ -1,23 +1,12 @@
 'use client'
 
 // Faixa de fotos que rola para o lado: com o dedo no celular, pelas setas no computador.
-// Foto nova: ponha o arquivo em public/fotos/galeria e acrescente uma linha na lista.
-// Pode ser em pé ou deitada; a altura é a mesma e a largura acompanha a foto.
+// A lista das fotos fica em galeria.ts.
 
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
-import palco from '@/public/fotos/galeria/palco.jpg'
-import piano from '@/public/fotos/galeria/piano.jpg'
-import turma from '@/public/fotos/galeria/turma.jpg'
-import violoes from '@/public/fotos/galeria/violoes.jpg'
-
-const fotos = [
-  { foto: palco, alt: 'Alunos no palco da escola, apontando para o alto' },
-  { foto: violoes, alt: 'Dois músicos tocando violão no quintal, à noite' },
-  { foto: turma, alt: 'A turma reunida no quintal com bateria, violões e piano' },
-  { foto: piano, alt: 'Aluna ao piano no quintal iluminado' },
-]
+import { galeria } from './galeria'
 
 // Largura de cada foto na tela, para o celular não baixar uma maior do que precisa.
 // Lá vale 3/4 do tamanho real: em tela muito densa a diferença não se vê.
@@ -78,13 +67,14 @@ export function Fotos({ titulo }: { titulo: string }) {
         className="mt-9 snap-x snap-proximity scroll-px-5 overflow-x-auto overscroll-x-contain px-5 outline-offset-[-3px] [scrollbar-width:none] sm:scroll-px-8 sm:px-8 lg:mt-12 lg:scroll-px-[max(3rem,calc((100vw-80rem)/2))] lg:px-[max(3rem,calc((100vw-80rem)/2))] [&::-webkit-scrollbar]:hidden"
       >
         <ul className="flex w-max gap-2.5 lg:gap-3.5">
-          {fotos.map(({ foto, alt }) => (
+          {galeria.map(({ foto, alt, foco = 50 }) => (
             <li key={foto.src} className="max-w-[84vw] snap-start overflow-hidden rounded-2xl lg:rounded-[1.25rem]">
               <Image
                 src={foto}
                 alt={alt}
                 placeholder="blur"
                 sizes={tamanho(foto)}
+                style={{ objectPosition: `${foco}% 50%` }}
                 className="h-[19.5rem] w-auto max-w-full object-cover sm:h-[24rem] lg:h-[clamp(24rem,54svh,32rem)]"
               />
             </li>

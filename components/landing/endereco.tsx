@@ -36,10 +36,10 @@ export function Endereco() {
 
       <div className="mt-10 grid gap-1.5 overflow-hidden rounded-[1.5rem] md:grid-cols-[1.25fr_1fr] lg:mt-14 lg:rounded-[1.75rem]">
         <Image
-          src="/fotos/quintal.jpg"
-          alt="Noite de apresentação no quintal da escola: uma aluna ao piano e os colegas assistindo"
-          width={1280}
-          height={931}
+          src="/fotos/professores.jpg"
+          alt="Os três professores da Pianíssima abraçados, com a camiseta da escola"
+          width={1800}
+          height={1200}
           sizes="(min-width: 1376px) 710px, (min-width: 768px) 55vw, 100vw"
           className="aspect-[4/3] size-full object-cover md:aspect-auto md:h-[30rem]"
         />
