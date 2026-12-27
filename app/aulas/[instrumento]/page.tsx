@@ -1,6 +1,7 @@
 // Uma página por instrumento. Os textos ficam em lib/instrumentos.ts.
 
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { BarraWhatsApp } from '@/components/landing/barra-whatsapp'
@@ -8,6 +9,8 @@ import { Cabecalho } from '@/components/landing/cabecalho'
 import { ComoEAAula } from '@/components/landing/como-e-a-aula'
 import { DadosParaOGoogle } from '@/components/landing/dados-para-o-google'
 import { FotoComVideo } from '@/components/landing/foto-com-video'
+import { Fotos } from '@/components/landing/fotos'
+import { galeriaPorInstrumento } from '@/components/landing/galeria'
 import { LinkWhatsApp } from '@/components/landing/link-whatsapp'
 import { Perguntas } from '@/components/landing/perguntas'
 import { Rodape } from '@/components/landing/rodape'
@@ -37,7 +40,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PaginaDoInstrumento({ params }: Props) {
   const instrumento = await buscar(params)
-  const { nome, no, abertura, foto, alt, youtube, musicas, duvidas } = instrumento
+  const { slug, nome, no, abertura, foto, alt, foco, video, musicas, duvidas } = instrumento
   const mensagem = `Olá, gostaria de saber mais sobre as aulas de ${nome}.`
 
   return (
@@ -53,13 +56,19 @@ export default async function PaginaDoInstrumento({ params }: Props) {
               Quero aula de {nome}
             </LinkWhatsApp>
           </div>
-          <FotoComVideo foto={foto} alt={alt} video={{ nome: `Aulas de ${nome}`, aulas: nome, botao: `Quero aula de ${nome}`, youtube }} />
+          <FotoComVideo
+            foto={foto}
+            alt={alt}
+            foco={foco}
+            video={video && { nome: `Aulas de ${nome}`, aulas: nome, botao: `Quero aula de ${nome}`, ...video }}
+          />
         </section>
 
         <section className="bg-ebano py-20 text-marfim lg:py-28">
-          <div className="mx-auto grid max-w-[86rem] gap-9 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20 lg:px-12">
-            <h2 className="titulo max-w-[13ch]">{musicas.titulo}</h2>
-            <ul className="border-b border-white/15 lg:self-end">
+          <Fotos titulo="Quem estuda aqui sobe no palco." fotos={galeriaPorInstrumento[slug]} />
+          <div className="mx-auto mt-16 grid max-w-[86rem] gap-8 px-5 sm:px-8 lg:mt-24 lg:grid-cols-2 lg:gap-20 lg:px-12">
+            <h3 className="max-w-[16ch] font-serif text-[2.1rem] font-medium leading-tight lg:text-[2.75rem]">{musicas.titulo}</h3>
+            <ul className="border-b border-white/15">
               {musicas.lista.map(({ titulo, artista }) => (
                 <li key={titulo} className="flex items-baseline justify-between gap-6 border-t border-white/15 py-3.5">
                   <span className="font-serif text-xl leading-snug">{titulo}</span>
@@ -70,9 +79,19 @@ export default async function PaginaDoInstrumento({ params }: Props) {
           </div>
         </section>
 
-        <section className="mx-auto grid max-w-[86rem] gap-10 px-5 pt-20 sm:px-8 lg:grid-cols-2 lg:gap-20 lg:px-12 lg:pt-32">
-          <h2 className="titulo max-w-[11ch]">Uma hora por semana, só você e o professor.</h2>
-          <ComoEAAula className="lg:self-end" />
+        <section className="mx-auto grid max-w-[86rem] gap-10 px-4 pt-20 sm:px-8 lg:grid-cols-2 lg:gap-20 lg:px-12 lg:pt-32">
+          <Image
+            src="/fotos/professores.jpg"
+            alt="Os três professores da Pianíssima abraçados, com a camiseta da escola"
+            width={1800}
+            height={1200}
+            sizes="(min-width: 1024px) 720px, 100vw"
+            className="aspect-[3/2] w-full rounded-[1.5rem] object-cover lg:aspect-[5/4] lg:self-center lg:rounded-[1.75rem]"
+          />
+          <div className="px-1 lg:px-0">
+            <h2 className="titulo max-w-[11ch]">Uma hora por semana, só você e o professor.</h2>
+            <ComoEAAula className="mt-9 lg:mt-12" />
+          </div>
         </section>
 
         <section className="mx-auto grid max-w-[86rem] gap-9 px-5 pt-20 sm:px-8 lg:grid-cols-2 lg:gap-20 lg:px-12 lg:pt-32">

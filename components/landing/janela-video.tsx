@@ -11,9 +11,13 @@ export type Video = {
   nome: string
   aulas: string // completa "gostaria de saber mais sobre as aulas de..."
   botao: string
-  youtube: string
-  arquivo?: string // vídeo próprio (.mp4), no lugar do YouTube
+  video: string // em public/videos, sem a extensão
+  proporcao: string // largura/altura do vídeo
 }
+
+// No iPhone, vídeo com som só começa sozinho se o play sair do próprio toque. Se ainda assim
+// for barrado, ficam a imagem e o botão de play do aparelho.
+const tocar = (video: HTMLVideoElement | null) => void video?.play().catch(() => {})
 
 export function useJanelaVideo() {
   const janela = useRef<HTMLDialogElement>(null)
@@ -36,31 +40,25 @@ export function useJanelaVideo() {
         className="m-auto max-h-none max-w-none overflow-visible bg-transparent p-0 backdrop:bg-black/80"
       >
         {aberto && (
-          <div className="flex w-[min(88vw,calc((100svh-10rem)*9/16),25rem)] flex-col gap-3">
+          <div
+            style={{ '--proporcao': aberto.proporcao } as React.CSSProperties}
+            className="flex w-[min(88vw,calc((100svh-10rem)*var(--proporcao)),25rem)] flex-col gap-3"
+          >
             <div className="flex items-center justify-between text-marfim">
               <p className="font-serif text-2xl">{aberto.nome}</p>
               <button type="button" onClick={() => janela.current?.close()} className="-mr-2 flex size-11 items-center justify-center rounded-full hover:bg-white/10" aria-label="Fechar vídeo">
                 <X className="size-6" aria-hidden />
               </button>
             </div>
-            {aberto.arquivo ? (
-              <video
-                className="aspect-[9/16] w-full rounded-2xl bg-black"
-                src={aberto.arquivo}
-                aria-label={`Vídeo de ${aberto.nome}`}
-                controls
-                autoPlay
-                playsInline
-              />
-            ) : (
-              <iframe
-                className="aspect-[9/16] w-full rounded-2xl border-0 bg-black"
-                src={`https://www.youtube-nocookie.com/embed/${aberto.youtube}?autoplay=1&rel=0&playsinline=1`}
-                title={`Vídeo de ${aberto.nome}`}
-                allow="autoplay; encrypted-media; picture-in-picture"
-                allowFullScreen
-              />
-            )}
+            <video
+              ref={tocar}
+              className="aspect-(--proporcao) w-full rounded-2xl bg-black"
+              src={`/videos/${aberto.video}.mp4`}
+              poster={`/videos/${aberto.video}.jpg`}
+              aria-label={`Vídeo de ${aberto.nome}`}
+              controls
+              playsInline
+            />
             <LinkWhatsApp tom="dourado" mensagem={`Olá, gostaria de saber mais sobre as aulas de ${aberto.aulas}.`}>
               {aberto.botao}
             </LinkWhatsApp>

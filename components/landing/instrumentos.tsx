@@ -2,14 +2,11 @@
 
 // Um painel por instrumento: a foto abre o vídeo da escola numa janela, com o botão
 // do WhatsApp já falando daquele instrumento. O vídeo só carrega depois do toque.
-//
-// Para tirar um vídeo do YouTube: ponha o .mp4 em public/videos e o caminho em `arquivo`
-// (ex.: '/videos/piano.mp4'). Também aceita um link de fora, como os do S3.
 
 import Image from 'next/image'
 import Link from 'next/link'
 import { ChevronRight, Play } from 'lucide-react'
-import { instrumentos as paginas, linkDoInstrumento, video } from '@/lib/instrumentos'
+import { instrumentos as paginas, linkDoInstrumento, videos } from '@/lib/instrumentos'
 import { cn } from '@/lib/utils'
 import { useJanelaVideo, type Video } from './janela-video'
 
@@ -18,7 +15,7 @@ type Painel = Video & {
   texto: string
   foto: string
   alt: string
-  foco: string
+  foco: string // parte da foto que não pode ser cortada: no computador o painel é em pé
 }
 
 const instrumentos: Painel[] = [
@@ -28,9 +25,9 @@ const instrumentos: Painel[] = [
     botao: 'Quero aula de piano',
     texto: 'Técnica, repertório e expressão.',
     foto: '/fotos/piano.jpg',
-    alt: 'Aluna ao piano no quintal da escola',
-    foco: 'object-[50%_20%]',
-    youtube: video.teclas,
+    alt: 'Aluno ao piano, com violão e bateria ao fundo',
+    foco: 'object-[40%_60%]',
+    ...videos.piano,
   },
   {
     nome: 'Violão, guitarra e baixo',
@@ -43,9 +40,9 @@ const instrumentos: Painel[] = [
     botao: 'Quero uma dessas aulas',
     texto: 'Acompanhamento e repertório.',
     foto: '/fotos/violao.jpg',
-    alt: 'Dois músicos tocando violão no quintal da escola',
-    foco: 'object-[50%_24%]',
-    youtube: video.cordas,
+    alt: 'Aluna sorrindo, cantando e tocando violão',
+    foco: 'object-[47%_33%]',
+    ...videos.violao,
   },
   {
     nome: 'Bateria',
@@ -53,9 +50,9 @@ const instrumentos: Painel[] = [
     botao: 'Quero aula de bateria',
     texto: 'Ritmo, coordenação e energia.',
     foto: '/fotos/bateria.jpg',
-    alt: 'Aluno na bateria, cercado pelos colegas',
-    foco: 'object-[50%_30%]',
-    youtube: video.bateria,
+    alt: 'Aluno na bateria, olhando para a câmera',
+    foco: 'object-[50%_68%]',
+    ...videos.bateria,
   },
 ]
 
@@ -86,8 +83,8 @@ export function Instrumentos() {
                 src={instrumento.foto}
                 alt={instrumento.alt}
                 fill
-                sizes="(min-width: 1376px) 560px, (min-width: 768px) 45vw, 100vw"
-                className={cn('object-cover', instrumento.foco, 'md:object-center')}
+                sizes="(min-width: 768px) 870px, 100vw"
+                className={cn('object-cover', instrumento.foco)}
               />
               <span className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent to-75% md:from-black/85 md:via-black/10 md:to-100%" />
               <span className="relative flex size-12 shrink-0 items-center justify-center rounded-full bg-ouro-claro text-ebano transition-transform group-hover:scale-105 max-md:order-last md:mt-auto lg:size-14">

@@ -2,7 +2,13 @@
 // em Campo Grande". Instrumento novo? Acrescente um item: a página, os links da página
 // inicial, o rodapé e o mapa do site se atualizam sozinhos.
 
-const videos = { teclas: '354XJYQl120', cordas: 'IFZbssUG1hQ', bateria: 'CEcHWjwa_7I' }
+// Os vídeos da escola. Para trocar um: ponha em public/videos o .mp4 (H.264, uns 5 MB) e um .jpg
+// com o mesmo nome, que é a imagem mostrada enquanto ele carrega, e acerte a `proporcao`.
+export const videos = {
+  piano: { video: 'piano', proporcao: '9/16' },
+  violao: { video: 'violao', proporcao: '9/16' },
+  bateria: { video: 'bateria', proporcao: '4/5' },
+}
 
 // Do programa do recital de 2026: só música e artista, sem nome de aluno
 const nasTeclas = {
@@ -27,11 +33,6 @@ const nasBandas = {
   ],
 }
 
-const turma = {
-  foto: '/fotos/banda-celular.jpg',
-  alt: 'Alunos da Pianíssima reunidos com bateria, violões e piano no quintal da escola',
-}
-
 export type Instrumento = {
   slug: string
   nome: string
@@ -40,7 +41,8 @@ export type Instrumento = {
   descricao: string // o texto que aparece embaixo do título no Google
   foto: string
   alt: string
-  youtube: string
+  foco?: number // o ponto da foto que fica quando as laterais são cortadas: 0 é a esquerda, 100 a direita
+  video?: { video: string; proporcao: string } // guitarra e baixo ainda não têm o seu
   musicas: { titulo: string; lista: { titulo: string; artista: string }[] }
   duvidas: { pergunta: string; resposta: string }[]
 }
@@ -55,8 +57,8 @@ export const instrumentos: Instrumento[] = [
     descricao:
       'Aulas individuais de piano em Campo Grande - MS, na escola ou online. Para crianças e adultos, do zero ou de volta ao instrumento. Fale com a Pianíssima.',
     foto: '/fotos/piano.jpg',
-    alt: 'Aluna ao piano no quintal da escola',
-    youtube: videos.teclas,
+    alt: 'Aluno ao piano, com violão e bateria ao fundo',
+    video: videos.piano,
     musicas: nasTeclas,
     duvidas: [
       {
@@ -82,9 +84,9 @@ export const instrumentos: Instrumento[] = [
       'Acordes em uma mão, melodia na outra e os ritmos do próprio teclado para acompanhar. Bom para tocar em casa, na igreja ou em uma banda.',
     descricao:
       'Aulas individuais de teclado em Campo Grande - MS, na escola ou online. Para crianças e adultos, mesmo sem nunca ter tocado. Fale com a Pianíssima.',
-    foto: '/fotos/piano.jpg',
-    alt: 'Aluna tocando no quintal da escola',
-    youtube: videos.teclas,
+    foto: '/fotos/galeria/piano-11.jpg',
+    alt: 'Aluna e professora sorrindo, tocando juntas no teclado',
+    video: videos.piano,
     musicas: nasTeclas,
     duvidas: [
       {
@@ -107,8 +109,8 @@ export const instrumentos: Instrumento[] = [
     descricao:
       'Aulas individuais de violão em Campo Grande - MS, na escola ou online. Para crianças e adultos, do primeiro acorde em diante. Fale com a Pianíssima.',
     foto: '/fotos/violao.jpg',
-    alt: 'Dois músicos tocando violão no quintal da escola',
-    youtube: videos.cordas,
+    alt: 'Aluna sorrindo, cantando e tocando violão',
+    video: videos.violao,
     musicas: {
       titulo: 'No violão, os alunos já tocaram',
       lista: [
@@ -144,8 +146,9 @@ export const instrumentos: Instrumento[] = [
     abertura: 'Riffs, bases e solos. Você aprende a técnica dentro das músicas que já ouve e entende o que está tocando.',
     descricao:
       'Aulas individuais de guitarra em Campo Grande - MS, na escola ou online. Do primeiro riff ao solo, para jovens e adultos. Fale com a Pianíssima.',
-    ...turma,
-    youtube: videos.cordas,
+    foto: '/fotos/galeria/turma-apontando.jpg',
+    alt: 'Alunos no palco do recital, todos apontando para o alto',
+    foco: 45,
     musicas: nasBandas,
     duvidas: [
       {
@@ -165,8 +168,8 @@ export const instrumentos: Instrumento[] = [
     abertura: 'O baixo liga o ritmo da bateria ao resto da banda. Você aprende a segurar o tempo e a ouvir o que a música pede.',
     descricao:
       'Aulas individuais de contrabaixo elétrico em Campo Grande - MS, na escola ou online. Para quem está começando e para quem já toca. Fale com a Pianíssima.',
-    ...turma,
-    youtube: videos.cordas,
+    foto: '/fotos/turma-celular.jpg',
+    alt: 'Os alunos da Pianíssima no palco do recital, com os três professores sentados à frente',
     musicas: nasBandas,
     duvidas: [
       {
@@ -187,8 +190,8 @@ export const instrumentos: Instrumento[] = [
     descricao:
       'Aulas individuais de bateria em Campo Grande - MS. Para crianças e adultos, mesmo sem ter bateria em casa. Fale com a Pianíssima.',
     foto: '/fotos/bateria.jpg',
-    alt: 'Aluno na bateria, cercado pelos colegas',
-    youtube: videos.bateria,
+    alt: 'Aluno na bateria, olhando para a câmera',
+    video: videos.bateria,
     musicas: nasBandas,
     duvidas: [
       {
@@ -204,4 +207,3 @@ export const instrumentos: Instrumento[] = [
 ]
 
 export const linkDoInstrumento = ({ slug }: Pick<Instrumento, 'slug'>) => `/aulas/${slug}`
-export const video = videos

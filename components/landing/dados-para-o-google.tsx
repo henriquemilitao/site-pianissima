@@ -13,7 +13,7 @@ export function DadosParaOGoogle() {
     description: 'Escola de música em Campo Grande - MS, com aulas individuais na escola e online.',
     url: escola.site,
     logo: `${escola.site}/apple-icon.png`,
-    image: [`${escola.site}/og.jpg`, `${escola.site}/fotos/banda.jpg`],
+    image: [`${escola.site}/og.jpg`, `${escola.site}/fotos/turma.jpg`, `${escola.site}/fotos/professores.jpg`],
     telephone: `+${escola.whatsapp}`,
     address: {
       '@type': 'PostalAddress',
