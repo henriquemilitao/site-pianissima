@@ -2,6 +2,7 @@
 // Mudou telefone, endereço ou a data de início das aulas? É só aqui.
 
 export const escola = {
+  site: 'https://pianissima.com.br',
   telefone: '67 98104-7995',
   whatsapp: '5567981047995',
   rua: 'R. Rio Brilhante, 331',
@@ -14,6 +15,18 @@ export const escola = {
   mapa:
     'https://www.google.com/maps/dir/?api=1&destination=' +
     encodeURIComponent('Pianíssima Aqui Tem Música, R. Rio Brilhante, 331, Campo Grande - MS'),
+  // O Perfil da Empresa no Google (o que aparece no mapa). Mudou lá, mude aqui.
+  google: {
+    nome: 'Pianíssima Aqui Tem Música',
+    nota: '5,0',
+    perfil: 'https://www.google.com/maps/search/?api=1&query=Pian%C3%ADssima&query_place_id=ChIJR9tDrnPlhpQRlTny0f9KHf8',
+    avaliacoes: 'https://search.google.com/local/reviews?placeid=ChIJR9tDrnPlhpQRlTny0f9KHf8',
+    coordenadas: { latitude: -20.5295782, longitude: -54.6641294 },
+    horarios: [
+      { dias: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'], abre: '08:00', fecha: '20:00' },
+      { dias: ['Friday'], abre: '08:00', fecha: '16:00' },
+    ],
+  },
 }
 
 // Até o início das aulas, a página mostra "Matrículas 2027 abertas" e a data.

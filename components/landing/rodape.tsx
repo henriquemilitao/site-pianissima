@@ -1,5 +1,7 @@
+import Link from 'next/link'
 import { Nome, Simbolo } from '@/components/logo'
 import { escola } from '@/lib/escola'
+import { instrumentos, linkDoInstrumento } from '@/lib/instrumentos'
 import { secoes } from './cabecalho'
 import { LinkWhatsApp } from './link-whatsapp'
 
@@ -17,7 +19,7 @@ export function Rodape() {
           </LinkWhatsApp>
         </div>
 
-        <div className="grid grid-cols-[1.6fr_1fr] gap-x-6 gap-y-9 border-t border-white/15 py-12 text-[15px] leading-relaxed text-marfim/80 lg:grid-cols-[1.4fr_1fr_1fr] lg:py-14">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-9 border-t border-white/15 py-12 text-[15px] leading-relaxed text-marfim/80 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:py-14">
           <div className="flex items-center gap-4 self-start text-marfim [--dourado-logo:#d7a95e] col-span-2 lg:col-span-1">
             <Simbolo className="h-16 w-auto" />
             <div>
@@ -25,7 +27,7 @@ export function Rodape() {
               <p className="mt-2 text-ouro-claro">Aqui tem música</p>
             </div>
           </div>
-          <address className="not-italic">
+          <address className="col-span-2 not-italic lg:col-span-1">
             {escola.rua}
             <br />
             {escola.bairro}
@@ -47,6 +49,13 @@ export function Rodape() {
             <a href={escola.app} className="rounded-sm hover:text-marfim hover:underline">
               Entrar no app
             </a>
+          </nav>
+          <nav aria-label="Aulas por instrumento, no rodapé" className="flex flex-col items-start gap-1.5">
+            {instrumentos.map((instrumento) => (
+              <Link key={instrumento.slug} href={linkDoInstrumento(instrumento)} className="rounded-sm hover:text-marfim hover:underline">
+                Aulas de {instrumento.nome}
+              </Link>
+            ))}
           </nav>
         </div>
       </div>

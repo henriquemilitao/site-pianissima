@@ -1,11 +1,6 @@
 import { anoLetivo, aulasJaComecaram } from '@/lib/escola'
+import { ComoEAAula } from './como-e-a-aula'
 import { LinkWhatsApp } from './link-whatsapp'
-
-const como = [
-  { nome: 'Na escola ou online', texto: 'Você escolhe o que cabe melhor na sua rotina.' },
-  { nome: 'Segunda a sexta', texto: 'Com dia e horário fixos, combinados com você.' },
-  { nome: 'Em qualquer idade', texto: 'Para quem nunca tocou e para quem quer voltar a tocar.' },
-]
 
 export function Aulas() {
   const passos = [
@@ -23,14 +18,7 @@ export function Aulas() {
     <section id="aulas" className="mx-auto max-w-[86rem] scroll-mt-16 px-5 py-20 sm:px-8 lg:px-12 lg:py-36">
       <div className="grid gap-10 lg:grid-cols-2 lg:gap-20">
         <h2 className="titulo max-w-[11ch]">Uma hora por semana, só você e o professor.</h2>
-        <dl className="divide-y divide-linha border-y border-linha lg:self-end">
-          {como.map(({ nome, texto }) => (
-            <div key={nome} className="py-5 sm:grid sm:grid-cols-[13rem_1fr] sm:items-baseline sm:gap-6 lg:py-6">
-              <dt className="font-serif text-[1.4rem] font-medium text-ebano">{nome}</dt>
-              <dd className="mt-1 leading-relaxed text-texto sm:mt-0">{texto}</dd>
-            </div>
-          ))}
-        </dl>
+        <ComoEAAula className="lg:self-end" />
       </div>
 
       <div className="mt-14 rounded-[1.5rem] bg-areia px-6 py-9 sm:p-10 lg:mt-24 lg:rounded-[1.75rem] lg:p-14">

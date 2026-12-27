@@ -4,8 +4,10 @@
 import type { Metadata } from 'next'
 import { AppDaEscola } from '@/components/landing/app-da-escola'
 import { Aulas } from '@/components/landing/aulas'
+import { Avaliacoes } from '@/components/landing/avaliacoes'
 import { BarraWhatsApp } from '@/components/landing/barra-whatsapp'
 import { Cabecalho } from '@/components/landing/cabecalho'
+import { DadosParaOGoogle } from '@/components/landing/dados-para-o-google'
 import { Duvidas } from '@/components/landing/duvidas'
 import { Endereco } from '@/components/landing/endereco'
 import { FaixaMatriculas } from '@/components/landing/faixa-matriculas'
@@ -22,11 +24,13 @@ export const revalidate = 86400
 export default function Page() {
   return (
     <div className="min-h-screen bg-marfim text-ebano">
+      <DadosParaOGoogle />
       <FaixaMatriculas />
       <Cabecalho />
       <main>
         <Inicio />
         <Instrumentos />
+        <Avaliacoes />
         <Aulas />
         <Recital />
         <AppDaEscola />

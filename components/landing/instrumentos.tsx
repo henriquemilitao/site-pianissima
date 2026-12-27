@@ -6,26 +6,22 @@
 // Para tirar um vídeo do YouTube: ponha o .mp4 em public/videos e o caminho em `arquivo`
 // (ex.: '/videos/piano.mp4'). Também aceita um link de fora, como os do S3.
 
-import { useRef, useState } from 'react'
 import Image from 'next/image'
-import { Play, X } from 'lucide-react'
+import Link from 'next/link'
+import { ChevronRight, Play } from 'lucide-react'
+import { instrumentos as paginas, linkDoInstrumento, video } from '@/lib/instrumentos'
 import { cn } from '@/lib/utils'
-import { LinkWhatsApp } from './link-whatsapp'
+import { useJanelaVideo, type Video } from './janela-video'
 
-type Instrumento = {
-  nome: string
+type Painel = Video & {
   titulo?: React.ReactNode // o nome no painel, quando precisa quebrar a linha num lugar certo
-  aulas: string // completa "gostaria de saber mais sobre as aulas de..."
-  botao: string
   texto: string
   foto: string
   alt: string
   foco: string
-  youtube: string
-  arquivo?: string
 }
 
-const instrumentos: Instrumento[] = [
+const instrumentos: Painel[] = [
   {
     nome: 'Piano e teclado',
     aulas: 'piano e teclado',
@@ -34,7 +30,7 @@ const instrumentos: Instrumento[] = [
     foto: '/fotos/piano.jpg',
     alt: 'Aluna ao piano no quintal da escola',
     foco: 'object-[50%_20%]',
-    youtube: '354XJYQl120',
+    youtube: video.teclas,
   },
   {
     nome: 'Violão, guitarra e baixo',
@@ -49,7 +45,7 @@ const instrumentos: Instrumento[] = [
     foto: '/fotos/violao.jpg',
     alt: 'Dois músicos tocando violão no quintal da escola',
     foco: 'object-[50%_24%]',
-    youtube: 'IFZbssUG1hQ',
+    youtube: video.cordas,
   },
   {
     nome: 'Bateria',
@@ -59,18 +55,12 @@ const instrumentos: Instrumento[] = [
     foto: '/fotos/bateria.jpg',
     alt: 'Aluno na bateria, cercado pelos colegas',
     foco: 'object-[50%_30%]',
-    youtube: 'CEcHWjwa_7I',
+    youtube: video.bateria,
   },
 ]
 
 export function Instrumentos() {
-  const janela = useRef<HTMLDialogElement>(null)
-  const [aberto, setAberto] = useState<Instrumento | null>(null)
-
-  function abrir(instrumento: Instrumento) {
-    setAberto(instrumento)
-    janela.current?.showModal()
-  }
+  const { abrir, janela } = useJanelaVideo()
 
   return (
     <section id="instrumentos" className="mx-auto max-w-[86rem] scroll-mt-16 px-4 pt-20 sm:px-8 lg:px-12 lg:pt-36">
@@ -116,46 +106,24 @@ export function Instrumentos() {
         ))}
       </ul>
 
-      <dialog
-        ref={janela}
-        aria-label={aberto ? `Vídeo de ${aberto.nome}` : undefined}
-        // Fechar (botão, Esc ou toque fora) tira o vídeo da página, e o som para junto
-        onClose={() => setAberto(null)}
-        onClick={(e) => e.target === e.currentTarget && janela.current?.close()}
-        className="m-auto max-h-none max-w-none overflow-visible bg-transparent p-0 backdrop:bg-black/80"
-      >
-        {aberto && (
-          <div className="flex w-[min(88vw,calc((100svh-10rem)*9/16),25rem)] flex-col gap-3">
-            <div className="flex items-center justify-between text-marfim">
-              <p className="font-serif text-2xl">{aberto.nome}</p>
-              <button type="button" onClick={() => janela.current?.close()} className="-mr-2 flex size-11 items-center justify-center rounded-full hover:bg-white/10" aria-label="Fechar vídeo">
-                <X className="size-6" aria-hidden />
-              </button>
-            </div>
-            {aberto.arquivo ? (
-              <video
-                className="aspect-[9/16] w-full rounded-2xl bg-black"
-                src={aberto.arquivo}
-                aria-label={`Vídeo de ${aberto.nome}`}
-                controls
-                autoPlay
-                playsInline
-              />
-            ) : (
-              <iframe
-                className="aspect-[9/16] w-full rounded-2xl border-0 bg-black"
-                src={`https://www.youtube-nocookie.com/embed/${aberto.youtube}?autoplay=1&rel=0&playsinline=1`}
-                title={`Vídeo de ${aberto.nome}`}
-                allow="autoplay; encrypted-media; picture-in-picture"
-                allowFullScreen
-              />
-            )}
-            <LinkWhatsApp tom="dourado" mensagem={`Olá, gostaria de saber mais sobre as aulas de ${aberto.aulas}.`}>
-              {aberto.botao}
-            </LinkWhatsApp>
-          </div>
-        )}
-      </dialog>
+      {janela}
+
+      <nav aria-label="Aulas por instrumento" className="mt-9 px-1 lg:mt-12 lg:px-0">
+        <p className="text-lg text-texto">Veja como são as aulas de cada um:</p>
+        <ul className="mt-4 grid grid-cols-2 gap-x-6 sm:grid-cols-3 lg:grid-cols-6 lg:gap-x-8">
+          {paginas.map((pagina) => (
+            <li key={pagina.slug} className="border-t border-linha">
+              <Link
+                href={linkDoInstrumento(pagina)}
+                className="flex items-center justify-between rounded-sm py-3.5 font-serif text-2xl capitalize text-ebano hover:text-ouro-texto"
+              >
+                {pagina.nome}
+                <ChevronRight className="size-5 text-ouro" aria-hidden />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </section>
   )
 }

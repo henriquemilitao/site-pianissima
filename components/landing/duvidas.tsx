@@ -1,6 +1,6 @@
-import { Plus } from 'lucide-react'
 import { totalEad } from '@/app/confra2026/programa'
 import { anoLetivo, aulasJaComecaram, linkWhatsApp } from '@/lib/escola'
+import { Perguntas } from './perguntas'
 
 export function Duvidas() {
   const duvidas = [
@@ -56,18 +56,7 @@ export function Duvidas() {
             .
           </p>
         </div>
-        <div className="divide-y divide-linha border-y border-linha">
-          {duvidas.map(({ pergunta, resposta }) => (
-            // Mesmo `name`: abrir uma fecha a outra, sem JavaScript
-            <details key={pergunta} name="duvidas" className="group">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-lg font-semibold leading-snug text-ebano hover:text-ouro-texto [&::-webkit-details-marker]:hidden">
-                {pergunta}
-                <Plus className="size-5 shrink-0 text-ouro transition-transform duration-200 group-open:rotate-45" aria-hidden />
-              </summary>
-              <p className="max-w-prose pb-6 pr-9 leading-relaxed text-texto">{resposta}</p>
-            </details>
-          ))}
-        </div>
+        <Perguntas perguntas={duvidas} />
       </div>
     </section>
   )
