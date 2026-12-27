@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
+import { escola } from '@/lib/escola'
 import './globals.css'
 
 // As mesmas do app da escola. Antes o site usava a fonte do aparelho: Georgia no
@@ -20,15 +21,14 @@ const inter = localFont({
   variable: '--font-inter',
 })
 
-const titulo = 'Pianíssima | Escola de Música em Campo Grande - MS'
+const titulo = 'Escola de música em Campo Grande - MS | Pianíssima'
 const descricao =
-  'Aulas individuais de piano, teclado, violão, guitarra, baixo e bateria em Campo Grande - MS, na escola ou online. Para crianças e adultos, do zero ou de volta ao instrumento.'
+  'Aulas individuais de piano, teclado, violão, guitarra, baixo e bateria em Campo Grande - MS, na escola ou online. Para crianças e adultos, desde o zero.'
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://pianissima.com.br'),
+  metadataBase: new URL(escola.site),
   title: titulo,
   description: descricao,
-  generator: 'v0.app',
   // Imagem que aparece quando alguém manda o link no WhatsApp
   openGraph: {
     title: titulo,

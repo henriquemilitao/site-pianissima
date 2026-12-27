@@ -39,7 +39,7 @@ import violao07 from '@/public/fotos/galeria/violao-07.jpg'
 import violao08 from '@/public/fotos/galeria/violao-08.jpg'
 import violao09 from '@/public/fotos/galeria/violao-09.jpg'
 
-type FotoDaGaleria = {
+export type FotoDaGaleria = {
   foto: StaticImageData
   alt: string
   // No celular a foto deitada perde as laterais. Aqui vai o ponto que fica: 0 é a esquerda e
@@ -82,3 +82,17 @@ export const galeria: FotoDaGaleria[] = [
   { foto: piano17, alt: 'Aluna tocando piano', foco: 62 },
   { foto: berrante, alt: 'Aluna tocando berrante no encerramento do recital', foco: 84 },
 ]
+
+// As fotos de cada página /aulas/<instrumento>, na ordem em que aparecem lá.
+// Guitarra e baixo ainda não têm foto própria: mostram os alunos tocando juntos.
+const so = (...escolhidas: StaticImageData[]) => escolhidas.flatMap((escolhida) => galeria.filter(({ foto }) => foto === escolhida))
+const tocandoJuntos = so(violao08, bateria01, violao09, turmaPensando, bateria02)
+
+export const galeriaPorInstrumento: Record<string, FotoDaGaleria[]> = {
+  piano: so(piano12, piano03, piano06, piano02, piano08, piano15, piano10, piano13, piano04),
+  teclado: so(piano07, piano01, piano18, piano05, piano14, piano16, piano09, piano19, piano17),
+  violao: so(violao01, violao06, violao08, violao04, violao02, violao05, violao07, violao03, violao09),
+  guitarra: tocandoJuntos,
+  baixo: tocandoJuntos,
+  bateria: so(bateria01, violao09, bateria02, turmaApontando),
+}

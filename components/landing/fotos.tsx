@@ -6,14 +6,14 @@
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
-import { galeria } from './galeria'
+import { galeria, type FotoDaGaleria } from './galeria'
 
 // Largura de cada foto na tela, para o celular não baixar uma maior do que precisa.
 // Lá vale 3/4 do tamanho real: em tela muito densa a diferença não se vê.
 const tamanho = ({ width, height }: { width: number; height: number }) =>
   `(min-width: 1024px) ${Math.round((512 * width) / height)}px, ${Math.round((234 * width) / height)}px`
 
-export function Fotos({ titulo }: { titulo: string }) {
+export function Fotos({ titulo, fotos = galeria }: { titulo: string; fotos?: FotoDaGaleria[] }) {
   const faixa = useRef<HTMLDivElement>(null)
   const [tem, setTem] = useState({ antes: false, depois: false })
 
@@ -67,7 +67,7 @@ export function Fotos({ titulo }: { titulo: string }) {
         className="mt-9 snap-x snap-proximity scroll-px-5 overflow-x-auto overscroll-x-contain px-5 outline-offset-[-3px] [scrollbar-width:none] sm:scroll-px-8 sm:px-8 lg:mt-12 lg:scroll-px-[max(3rem,calc((100vw-80rem)/2))] lg:px-[max(3rem,calc((100vw-80rem)/2))] [&::-webkit-scrollbar]:hidden"
       >
         <ul className="flex w-max gap-2.5 lg:gap-3.5">
-          {galeria.map(({ foto, alt, foco = 50 }) => (
+          {fotos.map(({ foto, alt, foco = 50 }) => (
             <li key={foto.src} className="max-w-[84vw] snap-start overflow-hidden rounded-2xl lg:rounded-[1.25rem]">
               <Image
                 src={foto}

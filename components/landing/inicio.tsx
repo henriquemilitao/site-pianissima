@@ -26,16 +26,18 @@ function FotoDaTurma() {
 
 export function Inicio() {
   return (
-    <section id="inicio" className="mx-auto max-w-[86rem] px-4 pt-7 sm:px-8 sm:pt-10 lg:px-12 lg:pt-6">
+    <section id="inicio" className="mx-auto max-w-[86rem] px-4 pt-7 sm:px-8 sm:pt-10 lg:px-12 lg:pt-4">
       <div className="px-1 md:grid md:grid-cols-[minmax(0,1fr)_17.5rem] md:items-end md:gap-8 lg:grid-cols-[auto_minmax(0,21rem)] lg:justify-between lg:px-0">
-        <h1 className="font-serif text-[clamp(4rem,20.5vw,7rem)] leading-[0.93] tracking-[-0.03em] text-ebano md:text-[12.6vw] lg:whitespace-nowrap lg:text-[clamp(5.4rem,calc(9.9vw-0.8rem),8.25rem)] lg:leading-none">
+        <p className="font-serif text-[clamp(4rem,20.5vw,7rem)] leading-[0.93] tracking-[-0.03em] text-ebano md:text-[12.6vw] lg:whitespace-nowrap lg:text-[clamp(5.4rem,calc(9.9vw-0.8rem),8.25rem)] lg:leading-none">
           Aqui tem <em className="text-ouro-titulo">música.</em>
-        </h1>
+        </p>
         <div className="mt-6 md:mb-3 md:mt-0">
-          <p className="max-w-md text-lg leading-relaxed text-texto lg:text-[17px]">
-            Aulas individuais de piano, violão, guitarra, baixo e bateria em Campo Grande, para crianças e adultos.
+          {/* O título para o Google é este: diz o que é e onde fica */}
+          <h1 className="text-lg font-semibold leading-relaxed text-ebano md:text-base">Escola de música em Campo Grande</h1>
+          <p className="max-w-md text-lg leading-relaxed text-texto lg:text-base">
+            Aulas individuais de piano, teclado, violão, guitarra, baixo e bateria, para crianças e adultos.
           </p>
-          <LinkWhatsApp mensagem="Olá, gostaria de saber mais sobre as aulas da Pianíssima." className="mt-6 w-full sm:w-auto lg:mt-5">
+          <LinkWhatsApp mensagem="Olá, gostaria de saber mais sobre as aulas da Pianíssima." className="mt-6 w-full sm:w-auto lg:mt-4">
             Agendar uma conversa
           </LinkWhatsApp>
         </div>
